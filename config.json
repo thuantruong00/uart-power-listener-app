@@ -1,0 +1,22 @@
+{
+  "is_shutdown": true,
+  "serial": {
+    "port": "/dev/ttyCOM6",
+    "baud_rate": 115200,
+    "read_timeout": "750ms"
+  },
+  "commands": [
+    {
+      "trigger": "SD",
+      "exec": "sudo shutdown -h now",
+      "description": "Power down host (Ubuntu)",
+      "platform": "linux"
+    },
+    {
+      "trigger": "SD",
+      "exec": "shutdown /s /t 1",
+      "description": "Power down host (Windows)",
+      "platform": "windows"
+    }
+  ]
+}

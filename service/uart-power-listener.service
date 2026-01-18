@@ -1,0 +1,15 @@
+[Unit]
+Description=UART Power Listener
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+Environment=CONFIG_PATH=/etc/uart-power-listener.json
+ExecStart=/usr/local/bin/uart-power-listener -config ${CONFIG_PATH}
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
